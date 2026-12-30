@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeDeveloper - Professional Resume Builder</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#e8edf5;color:#222}
+header{background:#0f2a5c;color:#fff;text-align:center;padding:20px}
+header h1{margin:0}header p{margin:6px 0 0;opacity:.9}
+.wrap{display:flex;flex-wrap:wrap;gap:16px;padding:16px;max-width:1250px;margin:auto;align-items:flex-start}
+.box{background:#fff;border-radius:14px;padding:18px;flex:1;min-width:320px;box-shadow:0 3px 14px rgba(0,0,0,.1)}
+h3{color:#0f2a5c;border-bottom:2px solid #e5e7eb;padding-bottom:8px;margin-top:26px}
+label{font-weight:bold;font-size:14px;display:block;margin-top:12px}
+input,textarea,select{width:100%;padding:10px;margin-top:5px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:10px}.row>div{flex:1}
+button{width:100%;padding:13px;border:0;border-radius:9px;background:#16a34a;color:#fff;font-size:16px;font-weight:bold;margin-top:14px;cursor:pointer}
+.add{background:#e0ebff;color:#0f2a5c;padding:10px;font-size:14px}
+.remove{background:#fee2e2;color:#b91c1c;padding:8px;font-size:13px}
+.entry{border:1px solid #e5e7eb;border-radius:10px;padding:12px;margin-top:12px;background:#f8fafc}
+#resume{display:flex;min-height:820px;background:#fff;overflow:hidden;border-radius:6px;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+.side{width:34%;background:#0f2a5c;color:#fff;padding:26px 20px}
+.main{width:66%;padding:30px 28px}
+#photo{width:130px;height:130px;border-radius:50%;object-fit:cover;display:none;margin:0 auto 16px;border:4px solid #fff}
+.side h1{font-size:26px;margin:0;text-align:center;text-transform:uppercase;line-height:1.2}
+#rTitle{text-align:center;color:#bfdbfe;margin:7px 0 22px;font-size:16px}
+.side h2{font-size:15px;letter-spacing:1px;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:6px;margin:24px 0 10px}
+.side p{font-size:14px;line-height:1.6;white-space:pre-line;word-break:break-word}
+.main h2{font-size:17px;color:#0f2a5c;letter-spacing:1px;border-bottom:2px solid #0f2a5c;padding-bottom:5px;margin:0 0 12px}
+.main section{margin-bottom:24px}
+.main p{font-size:14.5px;line-height:1.6;white-space:pre-line;margin:5px 0}
+.item{margin-bottom:15px}.item b{font-size:15.5px}
+.date{color:#2563eb;font-weight:bold;font-size:13px}
+.sub{color:#555;font-size:14px}
+@media print{
+ body{background:#fff}header,.formbox{display:none!important}
+ .wrap{padding:0}.box{box-shadow:none;padding:0;border-radius:0}
+ #resume{box-shadow:none;min-height:auto}
+}
+</style>
+</head>
+<body>
+<header><h1>ResumeDeveloper</h1><p>Free • Secure • Professional Resume Builder</p></header>
+
+<div class="wrap">
+<div class="box formbox">
+<h3>1. Personal Information</h3>
+<label>Profile Photo</label><input type="file" accept="image/*" onchange="loadPhoto(event)">
+<label>Full Name *</label><input id="name" placeholder="e.g. Priya Sharma" oninput="update()">
+<label>Professional Title *</label><input id="title" placeholder="e.g. Computer Operator / Teacher / Accountant" oninput="update()">
+<div class="row">
+<div><label>Date of Birth</label><input type="date" id="dob" oninput="update()"></div>
+<div><label>Gender</label><select id="gender" onchange="update()"><option></option><option>Female</option><option>Male</option><option>Other</option></select></div>
+</div>
+<label>Father's Name</label><input id="father" oninput="update()">
+<label>Marital Status</label><select id="marital" onchange="update()"><option></option><option>Single</option><option>Married</option></select>
+<label>Mobile Number *</label><input id="phone" placeholder="+91 98765 43210" oninput="update()">
+<label>Email Address *</label><input id="email" placeholder="yourname@gmail.com" oninput="update()">
+<label>Full Address</label><textarea id="address" placeholder="Village / City, District, State - PIN Code" oninput="update()"></textarea>
+<label>LinkedIn / Website (Optional)</label><input id="link" placeholder="linkedin.com/in/yourname" oninput="update()">
+
+<h3>2. Career Objective</h3>
+<textarea id="about" placeholder="To obtain a responsible position where I can use my skills, knowledge and hard work for the growth of the organization." oninput="update()"></textarea>
+
+<h3>3. Education</h3>
+<div id="eduList"></div>
+<button class="add" onclick="addEducation()">+ Add School / College</button>
+
+<h3>4. Work Experience</h3>
+<div id="expList"></div>
+<button class="add" onclick="addExperience()">+ Add Job / Experience</button>
+
+<h3>5. Skills</h3>
+<textarea id="skills" placeholder="MS Word, MS Excel, Hindi Typing, English Typing, Internet, Data Entry" oninput="update()"></textarea>
+
+<h3>6. Projects / Training</h3>
+<textarea id="projects" placeholder="Computer Course (DCA) - Institute Name - 2024" oninput="update()"></textarea>
+
+<h3>7. Certifications</h3>
+<textarea id="certificates" placeholder="CCC Certificate - 2024&#10;Typing Certificate - 2023" oninput="update()"></textarea>
+
+<h3>8. Languages Known</h3>
+<input id="languages" placeholder="Hindi, English" oninput="update()">
+
+<h3>9. Hobbies & Interests</h3>
+<input id="hobbies" placeholder="Reading, Music, Drawing" oninput="update()">
+
+<h3>10. Declaration</h3>
+<textarea id="declaration" oninput="update()">I hereby declare that the above information is true and correct to the best of my knowledge.</textarea>
+
+<label>Resume Color</label>
+<select id="color" onchange="changeColor()">
+<option value="#0f2a5c">Professional Blue</option>
+<option value="#14532d">Dark Green</option>
+<option value="#111827">Black</option>
+<option value="#581c87">Purple</option>
+<option value="#7f1d1d">Maroon</option>
+</select>
+
+<button onclick="window.print()">Download Resume PDF</button>
+</div>
+
+<div class="box">
+<div id="resume">
+<aside class="side" id="side">
+<img id="photo">
+<h1 id="rName">Your Name</h1>
+<div id="rTitle">Professional Title</div>
+<h2>CONTACT</h2><p id="rContact"></p>
+<h2>PERSONAL DETAILS</h2><p id="rPersonal"></p>
+<h2>SKILLS</h2><p id="rSkills"></p>
+<h2>LANGUAGES</h2><p id="rLanguages"></p>
+<h2>HOBBIES</h2><p id="rHobbies"></p>
+</aside>
+<main class="main">
+<section><h2>CAREER OBJECTIVE</h2><p id="rAbout"></p></section>
+<section><h2>EDUCATION</h2><div id="rEducation"></div></section>
+<section><h2>WORK EXPERIENCE</h2><div id="rExperience"></div></section>
+<section><h2>PROJECTS & TRAINING</h2><p id="rProjects"></p></section>
+<section><h2>CERTIFICATIONS</h2><p id="rCertificates"></p></section>
+<section><h2>DECLARATION</h2><p id="rDeclaration"></p>
+<p style="margin-top:28px">Place: ____________ &nbsp;&nbsp; Signature: ____________</p></section>
+</main>
+</div>
+</div>
+</div>
+
+<script>
+function v(id){return document.getElementById(id).value.trim()}
+function esc(s){return s.replace(/</g,"&lt;")}
+function addEducation(course="",school="",year="",marks=""){
+ let d=document.createElement("div");d.className="entry edu";
+ d.innerHTML=`
+ <label>Course / Class</label><input class="course" placeholder="B.A. / B.Sc / 12th / 10th / Diploma" value="${course}" oninput="update()">
+ <label>School / College / University</label><input class="school" placeholder="School or College Name" value="${school}" oninput="update()">
+ <div class="row"><div><label>Passing Year</label><input class="year" placeholder="2024" value="${year}" oninput="update()"></div>
+ <div><label>Percentage / Grade</label><input class="marks" placeholder="72%" value="${marks}" oninput="update()"></div></div>
+ <button class="remove" onclick="this.parentElement.remove();update()">Remove</button>`;
+ document.getElementById("eduList").appendChild(d);update();
+}
+function addExperience(job="",company="",duration="",work=""){
+ let d=document.createElement("div");d.className="entry exp";
+ d.innerHTML=`
+ <label>Job Title</label><input class="job" placeholder="Computer Operator / Teacher / Sales Executive" value="${job}" oninput="update()">
+ <label>Company / School / Shop Name</label><input class="company" placeholder="Company Name, City" value="${company}" oninput="update()">
+ <label>Duration</label><input class="duration" placeholder="Jan 2023 - Present" value="${duration}" oninput="update()">
+ <label>Work Responsibilities</label><textarea class="work" placeholder="Data entry, file management and customer support." oninput="update()">${work}</textarea>
+ <button class="remove" onclick="this.parentElement.remove();update()">Remove</button>`;
+ document.getElementById("expList").appendChild(d);update();
+}
+function loadPhoto(e){
+ let file=e.target.files[0];if(!file)return;
+ let img=document.getElementById("photo");
+ img.src=URL.createObjectURL(file);img.style.display="block";
+}
+function bullets(text){return text.split(",").map(s=>s.trim()).filter(Boolean).map(s=>"• "+s).join("\n")}
+function update(){
+ document.getElementById("rName").innerText=v("name")||"Your Name";
+ document.getElementById("rTitle").innerText=v("title")||"Professional Title";
+ document.getElementById("rContact").innerText=[v("phone"),v("email"),v("address"),v("link")].filter(Boolean).join("\n");
+ let personal=[];
+ if(v("father"))personal.push("Father: "+v("father"));
+ if(v("dob"))personal.push("DOB: "+v("dob").split("-").reverse().join("/"));
+ if(v("gender"))personal.push("Gender: "+v("gender"));
+ if(v("marital"))personal.push("Marital Status: "+v("marital"));
+ document.getElementById("rPersonal").innerText=personal.join("\n");
+ document.getElementById("rSkills").innerText=bullets(v("skills"));
+ document.getElementById("rLanguages").innerText=bullets(v("languages"));
+ document.getElementById("rHobbies").innerText=bullets(v("hobbies"));
+ document.getElementById("rAbout").innerText=v("about");
+ document.getElementById("rProjects").innerText=v("projects");
+ document.getElementById("rCertificates").innerText=v("certificates");
+ document.getElementById("rDeclaration").innerText=v("declaration");
+ let edu="";
+ document.querySelectorAll(".edu").forEach(e=>{
+  let c=e.querySelector(".course").value,s=e.querySelector(".school").value,y=e.querySelector(".year").value,m=e.querySelector(".marks").value;
+  if(c||s)edu+=`<div class="item"><b>${esc(c)}</b> <span class="date">${esc(y)}</span><div class="sub">${esc(s)}${m?" | "+esc(m):""}</div></div>`;
+ });
+ document.getElementById("rEducation").innerHTML=edu;
+ let exp="";
+ document.querySelectorAll(".exp").forEach(e=>{
+  let j=e.querySelector(".job").value,c=e.querySelector(".company").value,d=e.querySelector(".duration").value,w=e.querySelector(".work").value;
+  if(j||c)exp+=`<div class="item"><b>${esc(j)}</b> <span class="date">${esc(d)}</span><div class="sub">${esc(c)}</div><p>${esc(w)}</p></div>`;
+ });
+ document.getElementById("rExperience").innerHTML=exp||"<p>Fresher</p>";
+}
+function changeColor(){
+ let c=v("color");
+ document.getElementById("side").style.background=c;
+ document.querySelectorAll(".main h2").forEach(h=>{h.style.color=c;h.style.borderColor=c});
+}
+addEducation("Graduation","","","");
+addEducation("12th (Intermediate)","","","");
+addEducation("10th (High School)","","","");
+addExperience();
+update();
+</script>
+</body>
+</html>
